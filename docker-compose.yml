@@ -1,0 +1,19 @@
+services:
+  machine1:
+    image: web-machine
+    hostname: web-machine
+    build: machine
+    volumes:
+      - ./flag/root.txt:/root/root.txt
+      - ./flag/user.txt:/home/kane/user.txt
+      - ./flag/flag.txt:/tmp/flag/flag.txt
+    ports:
+      - 8080:80
+      - 3306:3306
+     #- 2222:22
+    networks:
+      - internal_net
+
+networks:
+  internal_net:
+    driver: bridge
